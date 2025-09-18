@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dummy Project — My Simple Website</title>
+  <meta name="description" content="A small dummy HTML project with layout, components and sample JS." />
+
+  <!-- Simple embedded styles for the demo -->
+  <style>
+    :root{
+      --accent: #0b79d0;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --bg: #f3f4f6;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#111}
+    .container{max-width:1000px;margin:40px auto;padding:0 20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),#3fb4ff);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;margin-top:18px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    h1{margin:0 0 12px 0;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .cta{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--accent);color:white;text-decoration:none}
+
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+    .feature h3{margin:0 0 8px 0}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    form input, form textarea, form button{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;margin-top:8px}
+    form label{font-size:14px;color:var(--muted)}
+
+    footer{text-align:center;color:var(--muted);margin-top:28px;padding:20px 0}
+
+    /* small screens */
+    @media (max-width:880px){ .hero{grid-template-columns:1fr} .logo{width:36px;height:36px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DP</div>
+        <div>
+          <strong>Dummy Project</strong><br>
+          <small style="color:var(--muted)">A tiny HTML demo</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="themeToggle">Toggle Theme</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>Build faster with a simple HTML starter</h1>
+          <p class="lead">This dummy project shows a clean structure: header, hero, features, interactive cards and a contact form. Use it as a scaffold for exercises, teaching, or demos.</p>
+          <a class="cta" href="#contact">Get in touch</a>
+
+          <div class="features" id="features">
+            <article class="feature card" style="margin-top:18px">
+              <h3>Responsive layout</h3>
+              <p>Grid-based, adapts to small screens. No frameworks — just CSS.</p>
+            </article>
+
+            <article class="feature card">
+              <h3>Interactive JS</h3>
+              <p>Small JavaScript examples below: form handling and content toggles.</p>
+            </article>
+
+            <article class="feature card">
+              <h3>Accessible HTML</h3>
+              <p>Uses semantic tags and form labels. Good baseline for further improvements.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Quick notes</h3>
+          <ul style="color:var(--muted)">
+            <li>Single-file demo — copy into <code>index.html</code>.</li>
+            <li>Replace placeholders with real content and assets.</li>
+            <li>Try adding a CSS framework or bundler later.</li>
+          </ul>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f6">
+
+          <h4>Contact form</h4>
+          <form id="contact">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Say hi..."></textarea>
+
+            <button type="submit">Send</button>
+            <p id="formStatus" style="font-size:13px;margin-top:8px;color:var(--muted)"></p>
+          </form>
+        </aside>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <h2>Demo gallery</h2>
+        <p style="color:var(--muted)">Clickable cards below with small JS demo. Click a card to toggle details.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px">
+          <div class="card demo-card" data-id="1">
+            <strong>Card One</strong>
+            <p class="demo-more" style="display:none;color:var(--muted);margin-top:10px">Extra details for card one.</p>
+          </div>
+          <div class="card demo-card" data-id="2">
+            <strong>Card Two</strong>
+            <p class="demo-more" style="display:none;color:var(--muted);margin-top:10px">Extra details for card two.</p>
+          </div>
+          <div class="card demo-card" data-id="3">
+            <strong>Card Three</strong>
+            <p class="demo-more" style="display:none;color:var(--muted);margin-top:10px">Extra details for card three.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>&copy; Dummy Project — built for learning</small>
+    </footer>
+  </div>
+
+  <!-- Small JavaScript demo: toggle details and handle form -->
+  <script>
+    // Toggle card details
+    document.querySelectorAll('.demo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const more = card.querySelector('.demo-more');
+        more.style.display = more.style.display === 'none' || more.style.display === '' ? 'block' : 'none';
+      });
+    });
+
+    // Simple client-side form handler (no backend) — shows a fake success message
+    document.getElementById('contact').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const status = document.getElementById('formStatus');
+      status.textContent = `Thanks, ${name || 'friend'} — your message was received (demo).`;
+      // Reset form after a short delay
+      setTimeout(() => {
+        this.reset();
+      }, 700);
+    });
+
+    // Small theme toggle: toggles dark background variable
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isDark = document.documentElement.style.getPropertyValue('--bg') === '#0b1220';
+      if(!isDark){
+        document.documentElement.style.setProperty('--bg', '#0b1220');
+        document.documentElement.style.setProperty('--card', '#0b1020');
+        document.documentElement.style.setProperty('--muted', '#9aa5b1');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#f3f4f6');
+        document.documentElement.style.setProperty('--card', '#ffffff');
+        document.documentElement.style.setProperty('--muted', '#6b7280');
+      }
+    });
+  </script>
+
+  <!--
+    How to use:
+    1. Copy this entire file into a new file named `index.html`.
+    2. Open it in your browser (double-click or drag into browser).
+    3. Edit text, add images, or split CSS/JS into separate files for a real project.
+
+    Ideas to expand:
+    - Add a CSS framework (Bootstrap/Tailwind).
+    - Add a small backend (Node/Express or a static form handler) to send form data.
+    - Convert to multi-page site with an /about.html and /portfolio.html.
+  -->
+</body>
+</html>

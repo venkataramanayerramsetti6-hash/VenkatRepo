@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Requirement</title>
+</head>
+<body>
+  <section>
+    <form>
+      <fieldset>
+        <legend><h4>Personal Details</h4></legend>
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName" required autofocus><br><br>
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName" required><br><br>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br><br>
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other<br><br>
+        <label for="fatherName">Father's Name:</label>
+        <input type="text" id="fatherName" name="fatherName"><br><br>
+        <label for="occupation">Occupation:</label>
+        <input type="text" id="occupation" name="occupation"><br><br>
+        <label for="motherName">Mother's Name</label>
+        <input type="text" id="motherName" name="motherName"><br><br>
+        <label for="occupation">Occupation</label>
+        <input type="text" id="occupation" name="occupation"><br><br>
+        <label for="address">Address:</label><br>
+        <textarea id="address" name="address" rows="10" cols="10"></textarea><br><br>
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city"><br><br>
+        <label for="state">State:</label>
+        <input type="text" id="state" name="state"><br><br>
+        <label for="country">Country:</label>
+        <input type="text" id="country" name="country"><br><br>
+      </fieldset>
+      <fieldset>
+        <legend><h4>Educational Details</h4></legend>
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category"><br><br>
+        <label for="institute">Institute Name:</label>
+        <input type="text" id="institute" name="institute" required><br><br>
+        <label for="marks">Marks:</label>
+        <input type="number" id="marks" name="marks"><br><br>
+        <label for="percentage">Percentage / Grade:</label>
+        <input type="text" id="percentage" name="percentage"><br><br>
+      </fieldset>
+      <fieldset>
+        <legend><h4>Experience Details</h4></legend>
+        <label for="jobRole">Job Role:</label>
+        <input type="text" id="jobRole" name="jobRole"><br><br>
+        <label for="company">Company:</label>
+        <input type="text" id="company" name="company"><br><br>
+        <label for="fromDate">From Date:</label>
+        <input type="date" id="fromDate" name="fromDate"><br><br>
+        <label for="toDate">To Date:</label>
+        <input type="date" id="toDate" name="toDate"><br><br>
+      </fieldset>
+      <fieldset>
+        <legend><h4>Skills</h4></legend>
+        <input type="checkbox" name="skills" value="HTML"> HTML
+        <input type="checkbox" name="skills" value="CSS"> CSS
+        <input type="checkbox" name="skills" value="JavaScript"> JavaScript
+        <input type="checkbox" name="skills" value="Java"> Java
+      </fieldset>
+      <fieldset>
+        <legend><h4>Submit</h4></legend>
+        <input type="checkbox" id="accept" name="accept" required> I accept<br><br>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+      </fieldset>
+    </form>
+  </section>
+</body>
+</html>

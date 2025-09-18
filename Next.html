@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bus Ticket Booking</title>
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --card:#111827;      /* gray-900 */
+      --muted:#94a3b8;     /* slate-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --accent:#38bdf8;    /* sky-400 */
+      --accent-2:#22c55e;  /* green-500 */
+      --danger:#ef4444;    /* red-500 */
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      background:linear-gradient(180deg,#0b1220, #0f172a 40%, #0b1220);
+      color:var(--text);
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .container{
+      width:100%; max-width:1024px;
+    }
+    .header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:44px; height:44px; border-radius:14px; background:radial-gradient(circle at 30% 30%, #38bdf8, #2563eb 60%, #0ea5e9);
+      box-shadow:0 10px 30px rgba(56,189,248,.35), inset 0 0 24px rgba(255,255,255,.15);
+    }
+    h1{font-size:clamp(22px, 3vw, 32px); margin:0}
+    .sub{color:var(--muted); font-size:14px}
+    .card{
+      background:rgba(17,24,39,.8);
+      border:1px solid rgba(148,163,184,.12);
+      border-radius:20px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    form{display:grid; grid-template-columns: repeat(12, 1fr); gap:16px}
+    .field{grid-column:span 12}
+    @media(min-width:720px){
+      .col-6{grid-column:span 6}
+      .col-4{grid-column:span 4}
+      .col-3{grid-column:span 3}
+    }
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+    input, select{width:100%; background:#0b1220; border:1px solid rgba(148,163,184,.22); color:var(--text);
+      border-radius:12px; padding:12px 14px; outline:none; transition:border .2s, box-shadow .2s}
+    input:focus, select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      appearance:none; border:none; border-radius:14px; padding:12px 16px; font-weight:600; cursor:pointer;
+      background:linear-gradient(135deg, #38bdf8, #0891b2); color:#001018; box-shadow:0 10px 24px rgba(56,189,248,.25);
+    }
+    .btn.secondary{background:#0b1220; color:var(--text); border:1px solid rgba(148,163,184,.22)}
+    .btn.danger{background:linear-gradient(135deg, #ef4444, #b91c1c); color:#fff}
+    .hint{font-size:12px; color:var(--muted)}
+    .badge{display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(34,197,94,.12); color:#a7f3d0; border:1px solid rgba(34,197,94,.25)}
+    .split{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:end}
+    .swap{height:42px; width:42px; border-radius:12px; background:#0b1220; border:1px solid rgba(148,163,184,.22); color:var(--text); cursor:pointer}
+    /* Modal */
+    dialog{border:none; border-radius:16px; padding:0; background:transparent}
+    .modal{background:#0b1220; color:var(--text); border:1px solid rgba(148,163,184,.22); border-radius:16px; padding:20px; width:min(560px, 92vw); box-shadow:0 20px 60px rgba(0,0,0,.45)}
+    .modal h3{margin:0 0 8px}
+    .modal .total{font-size:24px; font-weight:700}
+    .divider{height:1px; background:rgba(148,163,184,.18); margin:12px 0}
+    .footer{display:flex; justify-content:flex-end; gap:10px}
+    .error{color:var(--danger); font-size:12px; margin-top:6px; display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>RapidBus · Ticket Booking</h1>
+          <div class="sub">Book intercity bus tickets with an instant fare estimate.</div>
+        </div>
+      </div>
+      <div class="badge">No login required</div>
+    </div>
+
+    <div class="card">
+      <form id="bookingForm" novalidate>
+        <div class="field split">
+          <div>
+            <label for="fromCity">From</label>
+            <select id="fromCity" required>
+              <option value="">Select departure</option>
+              <option>Hyderabad</option>
+              <option>Vijayawada</option>
+              <option>Visakhapatnam</option>
+              <option>Rajahmundry</option>
+              <option>Chennai</option>
+              <option>Bengaluru</option>
+              <option>Jaggampeta</option>
+              <option>Burugupudi</option>
+              <option>Yerravaram</option>
+            </select>
+          </div>
+          <button class="swap" type="button" title="Swap" id="swapBtn">↕</button>
+          <div>
+            <label for="toCity">To</label>
+            <select id="toCity" required>
+              <option value="">Select destination</option>
+              <option>Hyderabad</option>
+              <option>Vijayawada</option>
+              <option>Visakhapatnam</option>
+              <option>Rajahmundry</option>
+              <option>Chennai</option>
+              <option>Bengaluru</option>
+              <option>Jaggampeta</option>
+              <option>Burugupudi</option>
+              <option>Yerravaram</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field col-4">
+          <label for="journeyDate">Journey date</label>
+          <input type="date" id="journeyDate" required />
+          <div class="hint">No past dates allowed.</div>
+        </div>
+
+        <div class="field col-4">
+          <label for="busType">Bus type</label>
+          <select id="busType" required>
+            <option value="">Select bus type</option>
+            <option value="NON_AC">Non‑AC Seater</option>
+            <option value="EXPRESS">Express</option>
+            <option value="AC">AC Seater</option>
+            <option value="SLEEPER">AC Sleeper</option>
+            <option value="VOLVO">Volvo/Scania</option>
+          </select>
+        </div>
+
+        <div class="field col-4">
+          <label for="passengers">Passengers</label>
+          <input type="number" id="passengers" min="1" max="6" value="1" required />
+        </div>
+
+        <div class="field col-6">
+          <label for="name">Full name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+        <div class="field col-3">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="10‑digit mobile" pattern="^[0-9]{10}$" required />
+        </div>
+        <div class="field col-3">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="field col-12">
+          <label>Seat preference</label>
+          <div class="row">
+            <label><input type="radio" name="seat" value="Window" checked> Window</label>
+            <label><input type="radio" name="seat" value="Aisle"> Aisle</label>
+            <label><input type="radio" name="seat" value="Any"> Any</label>
+          </div>
+        </div>
+
+        <div class="field col-12">
+          <label for="remark">Additional request (optional)</label>
+          <input type="text" id="remark" placeholder="e.g., near front door, lower berth, etc." />
+        </div>
+
+        <div class="field col-12">
+          <div class="row" style="justify-content:space-between; align-items:center">
+            <div class="hint">Estimated fare shown before confirm. This is a demo UI; no payment is processed.</div>
+            <div class="row">
+              <button type="reset" class="btn secondary" id="resetBtn">Clear</button>
+              <button type="submit" class="btn" id="estimateBtn">Get Fare & Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field col-12">
+          <div class="error" id="errorBox">Please fill all required fields correctly.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <dialog id="summaryDialog">
+    <div class="modal">
+      <h3>Review your booking</h3>
+      <div id="summary"></div>
+      <div class="divider"></div>
+      <div class="row footer">
+        <button class="btn secondary" id="editBtn">Edit</button>
+        <button class="btn" id="confirmBtn">Confirm</button>
+        <button class="btn danger" id="closeBtn">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Helper: lock past date
+    const dateEl = document.getElementById('journeyDate');
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    dateEl.min = `${yyyy}-${mm}-${dd}`;
+
+    // Elements
+    const form = document.getElementById('bookingForm');
+    const errorBox = document.getElementById('errorBox');
+    const dialog = document.getElementById('summaryDialog');
+    const summary = document.getElementById('summary');
+
+    // Swap From/To
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      const from = document.getElementById('fromCity');
+      const to = document.getElementById('toCity');
+      const tmp = from.value; from.value = to.value; to.value = tmp;
+    });
+
+    // Simple fare table (per passenger)
+    const FARE = {
+      NON_AC: 150,
+      EXPRESS: 200,
+      AC: 300,
+      SLEEPER: 450,
+      VOLVO: 600
+    };
+
+    // Rough distance matrix in km (approx, for demo only)
+    const CITIES = ['Hyderabad','Vijayawada','Visakhapatnam','Rajahmundry','Chennai','Bengaluru'];
+    const DIST = {
+      Hyderabad: { Vijayawada: 275, Visakhapatnam: 620, Rajahmundry: 430, Chennai: 630, Bengaluru: 570 },
+      Vijayawada: { Hyderabad: 275, Visakhapatnam: 350, Rajahmundry: 170, Chennai: 450, Bengaluru: 650 },
+      Visakhapatnam: { Hyderabad: 620, Vijayawada: 350, Rajahmundry: 190, Chennai: 790, Bengaluru: 1060 },
+      Rajahmundry: { Hyderabad: 430, Vijayawada: 170, Visakhapatnam: 190, Chennai: 610, Bengaluru: 830 },
+      Chennai: { Hyderabad: 630, Vijayawada: 450, Visakhapatnam: 790, Rajahmundry: 610, Bengaluru: 350 },
+      Bengaluru: { Hyderabad: 570, Vijayawada: 650, Visakhapatnam: 1060, Rajahmundry: 830, Chennai: 350 }
+    };
+
+    function calcDistance(a,b){
+      if(a===b) return 0;
+      return (DIST[a] && DIST[a][b]) || (DIST[b] && DIST[b][a]) || 300; // fallback
+    }
+
+    function formatINR(n){
+      return new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR', maximumFractionDigits:0 }).format(n);
+    }
+
+    function validate(){
+      errorBox.style.display = 'none';
+      const required = ['fromCity','toCity','journeyDate','busType','passengers','name','phone','email'];
+      for(const id of required){
+        const el = document.getElementById(id);
+        if(!el.checkValidity()){
+          errorBox.style.display = 'block';
+          el.focus();
+          return false;
+        }
+      }
+      if(document.getElementById('fromCity').value === document.getElementById('toCity').value){
+        errorBox.textContent = 'From and To cannot be the same.';
+        errorBox.style.display = 'block';
+        return false;
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if(!validate()) return;
+
+      const from = document.getElementById('fromCity').value;
+      const to = document.getElementById('toCity').value;
+      const date = document.getElementById('journeyDate').value;
+      const type = document.getElementById('busType').value;
+      const pax = parseInt(document.getElementById('passengers').value || '1',10);
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const seatPref = document.querySelector('input[name="seat"]:checked')?.value || 'Any';
+      const remark = document.getElementById('remark').value.trim();
+
+      const distance = calcDistance(from,to);
+      const base = FARE[type] || 200;
+      const perKmFactor = 0.6; // small scaler by distance so longer routes cost a bit more
+      const pricePerPerson = Math.round(base + distance * perKmFactor * 0.1);
+      const subtotal = pricePerPerson * pax;
+      const gst = Math.round(subtotal * 0.05);
+      const total = subtotal + gst;
+
+      const typeLabel = {
+        NON_AC: 'Non‑AC Seater',
+        EXPRESS: 'Express',
+        AC: 'AC Seater',
+        SLEEPER: 'AC Sleeper',
+        VOLVO: 'Volvo/Scania'
+      }[type] || type;
+
+      summary.innerHTML = `
+        <div class="row" style="justify-content:space-between; align-items:center">
+          <div>
+            <div><strong>${from}</strong> → <strong>${to}</strong></div>
+            <div class="hint">${new Date(date).toDateString()} · ${typeLabel} · ${pax} passenger(s) · ~${distance} km</div>
+          </div>
+          <div class="total">${formatINR(total)}</div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="hint">Fare breakdown</div>
+          <div class="row" style="justify-content:space-between"><span>Price per person</span><span>${formatINR(pricePerPerson)}</span></div>
+          <div class="row" style="justify-content:space-between"><span>Subtotal</span><span>${formatINR(subtotal)}</span></div>
+          <div class="row" style="justify-content:space-between"><span>GST (5%)</span><span>${formatINR(gst)}</span></div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="hint">Passenger details</div>
+          <div>${name} · ${phone} · ${email}</div>
+          ${remark ? `<div class="hint" style="margin-top:6px">Note: ${remark} | Seat: ${seatPref}</div>` : `<div class="hint" style="margin-top:6px">Seat: ${seatPref}</div>`}
+        </div>
+      `;
+
+      if(typeof dialog.showModal === 'function') dialog.showModal();
+      else alert('Total: ' + formatINR(total));
+    });
+
+    document.getElementById('editBtn').addEventListener('click', () => dialog.close());
+    document.getElementById('closeBtn').addEventListener('click', () => dialog.close());
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      dialog.close();
+      alert('Booking confirmed! (Demo)\nA confirmation email would be sent to: ' + document.getElementById('email').value);
+      form.reset();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      errorBox.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

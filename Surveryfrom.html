@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Survey Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #e7830a;
+      display: flex;
+      justify-content: center;
+    }
+    form {
+      background-color:green;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      margin-top: 30px;
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .checkbox-group, .radio-group {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <form>
+    <label for="name">* Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">* Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="age">* Age:</label>
+    <input type="number" id="age" name="age" required>
+
+    <label for="role">Which option best describes your current role?</label>
+    <select id="role" name="role">
+      <option value="student">Student</option>
+      <option value="job">Full Time Job</option>
+      <option value="learner">Full Time Learner</option>
+      <option value="preferNo">Prefer not to say</option>
+    </select>
+
+    <label>* How likely is that you would recommend freeCodeCamp to a friend?</label>
+    <div class="radio-group">
+      <input type="radio" name="recommend" value="definitely"> Definitely<br>
+      <input type="radio" name="recommend" value="maybe"> Maybe<br>
+      <input type="radio" name="recommend" value="notSure"> Not sure <br>
+    </div>
+
+    <label for="like">What do you like most in FCC:</label>
+    <select id="like" name="like">
+      <option>Select an option</option>
+      <option>Projects</option>
+      <option>Community</option>
+      <option>Open Source</option>
+    </select>
+
+    <label>Things that should be improved in the future (Check all that apply):</label>
+    <div class="checkbox-group">
+      <input type="checkbox" name="improve" value="frontend"> Front-end Projects<br>
+      <input type="checkbox" name="improve" value="backend"> Back-end Projects<br>
+      <input type="checkbox" name="improve" value="data"> Data Visualization <br>
+    </div>
+
+    <br>
+    <input type="submit" value="Submit">
+  </form>
+
+</body>
+</html>

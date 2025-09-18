@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Exam Result Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #d4db0f;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: #e305b7;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #e40505;
+        }
+        h2 {
+            color: #003366;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 90%;
+            margin: 10px 0;
+            border: 1px solid #4705ff;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #003366;
+            color: rgb(20, 246, 4);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0055aa;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #07a2ea;
+            border: 1px solid #85f80a;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Government Exam Result Portal</h2>
+        <p>Enter your Hall Ticket Number to check result</p>
+        <input type="text" id="hallTicket" placeholder="Enter Hall Ticket Number">
+        <br>
+        <button onclick="showResult()">Get Result</button>
+
+        <div id="result" class="result-box">
+            <h3>Student Result</h3>
+            <p><b>Name:</b> <span id="name"></span></p>
+            <p><b>Hall Ticket No:</b> <span id="ticket"></span></p>
+            <p><b>Marks:</b> <span id="marks"></span></p>
+            <p><b>Status:</b> <span id="status"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function showResult() {
+            let hallTicket = document.getElementById("hallTicket").value;
+            let resultBox = document.getElementById("result");
+
+            // Dummy data (replace with real DB data in production)
+            let studentData = {
+                "HT101": { name: "Ravi Kumar", marks: 450, status: "Pass" },
+                "HT102": { name: "Priya Sharma", marks: 380, status: "Pass" },
+                "HT103": { name: "Arjun Singh", marks: 210, status: "Fail" }
+            };
+
+            if (studentData[hallTicket]) {
+                document.getElementById("name").innerText = studentData[hallTicket].name;
+                document.getElementById("ticket").innerText = hallTicket;
+                document.getElementById("marks").innerText = studentData[hallTicket].marks;
+                document.getElementById("status").innerText = studentData[hallTicket].status;
+                resultBox.style.display = "block";
+            } else {
+                resultBox.style.display = "block";
+                document.getElementById("name").innerText = "Not Found";
+                document.getElementById("ticket").innerText = hallTicket;
+                document.getElementById("marks").innerText = "N/A";
+                document.getElementById("status").innerText = "Invalid Hall Ticket Number";
+            }
+        }
+    </script>
+</body>
+</html>
